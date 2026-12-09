@@ -130,6 +130,11 @@
   font-size: 0.84rem;
 }
 
+.coupon-applied.coupon-pending {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
 .coupon-remove-btn {
   border: none;
   background: transparent;

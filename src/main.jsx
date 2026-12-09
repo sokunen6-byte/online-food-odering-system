@@ -5,6 +5,7 @@ import './styles/menu.css'
 import './styles/cart.css'
 import App from './App.jsx'
 
+// Mount the root React application into the #root DOM container with global stylesheets loaded.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />

@@ -1,4 +1,6 @@
+// Persistent application footer displaying the dynamic copyright year.
 function Footer() {
+  // Compute the current year automatically so the copyright never goes stale.
   const currentYear = new Date().getFullYear();
 
   return (

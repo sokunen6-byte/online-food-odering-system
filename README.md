@@ -28,6 +28,16 @@ A responsive single-page **Online Food Ordering System** built with **React 19**
 - **Order Tracking UI** with status progression
 - **Export Order History to CSV**
 
+## Screenshots
+
+| Food Menu | Shopping Cart |
+| :---: | :---: |
+| ![Food Menu](screenshots/01-food-menu.png) | ![Shopping Cart](screenshots/02-shopping-cart.png) |
+
+| Checkout | Order History & Tracking |
+| :---: | :---: |
+| ![Checkout](screenshots/03-checkout.png) | ![Order History](screenshots/04-order-history.png) |
+
 ## Tech Stack
 
 - **React 19** (Functional Components, `useState`, `useEffect`)

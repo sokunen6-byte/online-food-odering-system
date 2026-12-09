@@ -6,9 +6,12 @@ import {
 } from 'lucide-react';
 import { ORDER_STATUSES } from '../data/foods';
 
+// Ordered progression steps shown in the visual Order Tracking progress bar.
 const TRACKING_STEPS = ['Pending', 'Preparing', 'Completed'];
 
+// Detailed view for the selected order including tracking stepper, Admin status controls, and receipt breakdown.
 function OrderDetails({ order, isAdminMode, onUpdateStatus }) {
+  // Show a placeholder card when no order is selected yet.
   if (!order) {
     return (
       <section className="panel order-details-panel" aria-label="Order details">
@@ -23,6 +26,7 @@ function OrderDetails({ order, isAdminMode, onUpdateStatus }) {
     );
   }
 
+  // Determine how many steps in the 3-step tracking bar should be marked completed.
   const currentStepIndex = TRACKING_STEPS.indexOf(order.status);
 
   return (

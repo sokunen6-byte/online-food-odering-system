@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { ORDER_STATUSES } from '../data/foods';
 
+// Order history sidebar with status filter chips, Admin Demo toggle, and CSV export button.
 function OrderList({
   orders,
   allOrdersCount,
@@ -28,6 +29,7 @@ function OrderList({
           </p>
         </div>
 
+        {/* Controls for enabling Admin Demo status updates and exporting order history to CSV. */}
         <div className="order-header-actions">
           <label className="admin-toggle">
             <input
@@ -51,6 +53,7 @@ function OrderList({
         </div>
       </div>
 
+      {/* Render status filter chips once at least one order exists. */}
       {allOrdersCount > 0 && (
         <div className="order-filter-bar" role="group" aria-label="Filter orders by status">
           {['All', ...ORDER_STATUSES].map((status) => (
@@ -66,6 +69,7 @@ function OrderList({
         </div>
       )}
 
+      {/* Handle three states: no orders yet, no matches for current filter, or selectable order cards. */}
       {allOrdersCount === 0 ? (
         <div className="empty-state empty-state-compact">
           <div className="empty-state-icon" aria-hidden="true">

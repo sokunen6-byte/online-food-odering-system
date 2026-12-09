@@ -1,5 +1,6 @@
 import { Heart } from 'lucide-react';
 
+// Horizontal pill buttons for filtering dishes by food category or saved Favorites.
 function CategoryFilter({
   categories,
   selectedCategory,
@@ -8,6 +9,7 @@ function CategoryFilter({
 }) {
   return (
     <div className="category-filter" role="group" aria-label="Filter by food category">
+      {/* Render one filter button per category from foods.js. */}
       {categories.map((category) => (
         <button
           key={category}
@@ -19,6 +21,7 @@ function CategoryFilter({
           {category}
         </button>
       ))}
+      {/* Extra filter pill to view only dishes marked as favorites. */}
       <button
         type="button"
         className={`category-pill category-pill-fav ${
