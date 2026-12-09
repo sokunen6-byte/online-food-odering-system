@@ -1,8 +1,29 @@
-# Online Food Ordering System
+<div align="center">
+  <img src="src/assets/logo.png" alt="QuickBite EN Logo" width="110" height="110" />
+  <h1>Online Food Ordering System</h1>
+  <p>A responsive single-page food ordering web app built with React 19 &amp; Vite.</p>
 
+  <p>
+    <a href="https://github.com/sokunen6-byte/online-food-odering-system/actions/workflows/ci.yml">
+      <img src="https://github.com/sokunen6-byte/online-food-odering-system/actions/workflows/ci.yml/badge.svg" alt="CI" />
+    </a>
+    <a href="https://online-food-odering-system.vercel.app">
+      <img src="https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white" alt="Live Demo on Vercel" />
+    </a>
+    <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
+    <img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white" alt="Vite 8" />
+    <a href="LICENSE">
+      <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License" />
+    </a>
+  </p>
 
+  <p>
+    <strong>Live Demo:</strong>
+    <a href="https://online-food-odering-system.vercel.app">online-food-odering-system.vercel.app</a>
+  </p>
+</div>
 
-
+---
 
 ## Project Summary
 
