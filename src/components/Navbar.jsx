@@ -5,7 +5,7 @@ import {
   Sun,
   UtensilsCrossed,
 } from 'lucide-react';
-import brandLogo from '../assets/logo.jpg';
+import brandLogo from '../assets/logo.png';
 
 function Navbar({
   activeTab,

@@ -15,6 +15,7 @@ function ShoppingCart({
   grandTotal,
   couponCode,
   appliedCoupon,
+  isCouponEligible,
   couponError,
   onIncrease,
   onDecrease,
@@ -107,10 +108,26 @@ function ShoppingCart({
             )}
 
             {appliedCoupon && (
-              <div className="coupon-applied">
+              <div
+                className={`coupon-applied ${
+                  isCouponEligible ? '' : 'coupon-pending'
+                }`}
+              >
                 <span>
-                  Coupon <strong>{appliedCoupon.code}</strong> applied (
-                  {appliedCoupon.label})
+                  {isCouponEligible ? (
+                    <>
+                      Coupon <strong>{appliedCoupon.code}</strong> applied (
+                      {appliedCoupon.label})
+                    </>
+                  ) : (
+                    <>
+                      Coupon <strong>{appliedCoupon.code}</strong> paused — add{' '}
+                      <strong>
+                        ${((appliedCoupon.minSubtotal ?? 0) - subtotal).toFixed(2)}
+                      </strong>{' '}
+                      more (min ${(appliedCoupon.minSubtotal ?? 0).toFixed(2)})
+                    </>
+                  )}
                 </span>
                 <button
                   type="button"

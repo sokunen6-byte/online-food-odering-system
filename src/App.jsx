@@ -134,22 +134,25 @@ function App() {
     0
   );
 
+  const isCouponEligible =
+    Boolean(appliedCoupon) &&
+    cartItems.length > 0 &&
+    subtotal >= (appliedCoupon.minSubtotal ?? 0);
+  const activeCoupon = isCouponEligible ? appliedCoupon : null;
+
   let discount = 0;
-  if (appliedCoupon && cartItems.length > 0) {
-    if (appliedCoupon.type === 'percent') {
-      discount = Number(((subtotal * appliedCoupon.value) / 100).toFixed(2));
-    } else if (
-      appliedCoupon.type === 'fixed' &&
-      subtotal >= (appliedCoupon.minSubtotal ?? 0)
-    ) {
-      discount = Math.min(subtotal, appliedCoupon.value);
+  if (activeCoupon) {
+    if (activeCoupon.type === 'percent') {
+      discount = Number(((subtotal * activeCoupon.value) / 100).toFixed(2));
+    } else if (activeCoupon.type === 'fixed') {
+      discount = Math.min(subtotal, activeCoupon.value);
     }
   }
 
   const deliveryFee =
     cartItems.length === 0
       ? 0
-      : appliedCoupon?.type === 'delivery'
+      : activeCoupon?.type === 'delivery'
         ? 0
         : DELIVERY_FEE;
 
@@ -341,7 +344,7 @@ function App() {
       totalQuantity,
       subtotal,
       discount,
-      couponCode: appliedCoupon?.code ?? null,
+      couponCode: activeCoupon?.code ?? null,
       deliveryFee,
       grandTotal,
     };
@@ -547,6 +550,7 @@ function App() {
               grandTotal={grandTotal}
               couponCode={couponCode}
               appliedCoupon={appliedCoupon}
+              isCouponEligible={isCouponEligible}
               couponError={couponError}
               onIncrease={handleIncreaseQuantity}
               onDecrease={handleDecreaseQuantity}
