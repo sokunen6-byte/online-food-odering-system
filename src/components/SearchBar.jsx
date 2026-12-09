@@ -1,5 +1,6 @@
 import { Search, X } from 'lucide-react';
 
+// Controlled search bar that filters the food menu in real time by dish name.
 function SearchBar({ searchTerm, onSearch }) {
   return (
     <div className="search-bar">
@@ -7,6 +8,7 @@ function SearchBar({ searchTerm, onSearch }) {
         Search food by name
       </label>
       <Search size={18} className="search-icon" aria-hidden="true" />
+      {/* Keep input value synced with searchTerm state in App.jsx. */}
       <input
         id="food-search"
         type="text"
@@ -15,6 +17,7 @@ function SearchBar({ searchTerm, onSearch }) {
         value={searchTerm}
         onChange={(e) => onSearch(e.target.value)}
       />
+      {/* Show a clear button only while the user has typed text. */}
       {searchTerm && (
         <button
           type="button"

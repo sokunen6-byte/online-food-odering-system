@@ -16,6 +16,7 @@ import OrderList from './components/OrderList';
 import OrderDetails from './components/OrderDetails';
 import Footer from './components/Footer';
 
+// LocalStorage keys used to persist cart, orders, favorites, ratings, and theme across reloads.
 const STORAGE_KEYS = {
   CART: 'food_order_cart',
   ORDERS: 'food_order_history',
@@ -24,6 +25,7 @@ const STORAGE_KEYS = {
   THEME: 'food_order_theme',
 };
 
+// Default empty values for the controlled checkout form.
 const INITIAL_CUSTOMER_INFO = {
   name: '',
   phone: '',
@@ -32,6 +34,7 @@ const INITIAL_CUSTOMER_INFO = {
   note: '',
 };
 
+// Safely read and parse JSON from localStorage, returning fallback if missing or corrupted.
 function readStorage(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -41,6 +44,7 @@ function readStorage(key, fallback) {
   }
 }
 
+// Wrap CSV cells in quotes when they contain commas, quotes, or newlines.
 function escapeCsvCell(value) {
   const str = String(value ?? '');
   if (str.includes(',') || str.includes('"') || str.includes('\n')) {
@@ -50,7 +54,10 @@ function escapeCsvCell(value) {
 }
 
 function App() {
+  // Load the static menu data into state (lifted here so all child components share one source of truth).
   const [foods] = useState(initialFoods);
+
+  // Use lazy useState initializers to restore saved data from localStorage once on startup.
   const [cartItems, setCartItems] = useState(() =>
     readStorage(STORAGE_KEYS.CART, [])
   );
@@ -67,6 +74,7 @@ function App() {
     readStorage(STORAGE_KEYS.THEME, 'light')
   );
 
+  // Track active navigation tab, menu filters, checkout form fields, and admin/order view state.
   const [activeTab, setActiveTab] = useState('menu');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -76,42 +84,49 @@ function App() {
   const [orderStatusFilter, setOrderStatusFilter] = useState('All');
   const [isAdminMode, setIsAdminMode] = useState(false);
 
+  // Track coupon input text, the applied coupon object, and any coupon validation error.
   const [couponCode, setCouponCode] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [couponError, setCouponError] = useState('');
 
+  // Store the latest confirmed order banner and temporary toast notification message.
   const [orderConfirmation, setOrderConfirmation] = useState(null);
   const [toastMessage, setToastMessage] = useState('');
 
-  // Persist state to localStorage
+  // Save cart items to localStorage whenever cartItems changes.
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cartItems));
   }, [cartItems]);
 
+  // Save order history to localStorage whenever orders changes.
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
   }, [orders]);
 
+  // Save favorited food IDs to localStorage whenever favorites changes.
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(favorites));
   }, [favorites]);
 
+  // Save user star ratings to localStorage whenever userRatings changes.
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.RATINGS, JSON.stringify(userRatings));
   }, [userRatings]);
 
+  // Save theme preference and apply data-theme="light|dark" on <html> for CSS variables.
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.THEME, JSON.stringify(theme));
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
+  // Auto-hide toast notifications after 2.2 seconds and clean up the timer on unmount/change.
   useEffect(() => {
     if (!toastMessage) return undefined;
     const timer = setTimeout(() => setToastMessage(''), 2200);
     return () => clearTimeout(timer);
   }, [toastMessage]);
 
-  // Derived menu list via filter()
+  // Filter the menu by search text and selected category (or Favorites) without mutating foods.
   const filteredFoods = foods.filter((food) => {
     const matchesSearch = food.name
       .toLowerCase()
@@ -127,28 +142,35 @@ function App() {
     return matchesSearch && matchesCategory;
   });
 
-  // Derived cart totals via reduce()
+  // Calculate total item count and raw subtotal directly from cartItems using reduce().
   const totalQuantity = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
 
+  // Check whether the applied coupon still meets its minimum subtotal requirement.
   const isCouponEligible =
     Boolean(appliedCoupon) &&
     cartItems.length > 0 &&
     subtotal >= (appliedCoupon.minSubtotal ?? 0);
+
+  // Only treat the coupon as active when the cart is non-empty and meets minSubtotal.
   const activeCoupon = isCouponEligible ? appliedCoupon : null;
 
+  // Compute the discount amount based on coupon type (percentage or fixed dollar amount).
   let discount = 0;
   if (activeCoupon) {
     if (activeCoupon.type === 'percent') {
+      // Round percentage discounts to 2 decimal places (e.g., 10% of $7.50 = $0.75).
       discount = Number(((subtotal * activeCoupon.value) / 100).toFixed(2));
     } else if (activeCoupon.type === 'fixed') {
+      // Cap fixed discounts so they never exceed the cart subtotal.
       discount = Math.min(subtotal, activeCoupon.value);
     }
   }
 
+  // Charge $0 delivery when the cart is empty or FREEDEL is active; otherwise charge DELIVERY_FEE.
   const deliveryFee =
     cartItems.length === 0
       ? 0
@@ -156,21 +178,24 @@ function App() {
         ? 0
         : DELIVERY_FEE;
 
+  // Calculate the final Grand Total and ensure it never drops below $0.00.
   const grandTotal = Math.max(0, Number((subtotal - discount + deliveryFee).toFixed(2)));
 
-  // Derived orders & selectedOrder
+  // Filter order history by the selected status chip.
   const filteredOrders = orders.filter((order) =>
     orderStatusFilter === 'All' ? true : order.status === orderStatusFilter
   );
 
+  // Derive the currently inspected order so status updates appear immediately in OrderDetails.
   const selectedOrder =
     orders.find((order) => order.id === selectedOrderId) ||
     filteredOrders[0] ||
     orders[0] ||
     null;
 
-  // Cart handlers (immutable state updates)
+  // Add a dish to the cart (or increment its quantity if already present) using immutable updates.
   const handleAddToCart = (food) => {
+    // Prevent adding out-of-stock dishes even if called programmatically.
     if (!food.available) return;
 
     setCartItems((prev) => {
@@ -192,6 +217,7 @@ function App() {
       ];
     });
 
+    // Clear any "cart is empty" validation error once an item is added.
     setFormErrors((prev) => {
       if (!prev.cart) return prev;
       const next = { ...prev };
@@ -202,6 +228,7 @@ function App() {
     setToastMessage(`Added "${food.name}" to cart`);
   };
 
+  // Increment an existing cart item's quantity by 1 without mutating state in place.
   const handleIncreaseQuantity = (foodId) => {
     setCartItems((prev) =>
       prev.map((item) =>
@@ -210,6 +237,7 @@ function App() {
     );
   };
 
+  // Decrement an item's quantity by 1 and remove it automatically if quantity reaches 0.
   const handleDecreaseQuantity = (foodId) => {
     setCartItems((prev) =>
       prev
@@ -220,10 +248,12 @@ function App() {
     );
   };
 
+  // Remove a single dish from the cart by its food ID.
   const handleRemoveFromCart = (foodId) => {
     setCartItems((prev) => prev.filter((item) => item.id !== foodId));
   };
 
+  // Empty the cart and reset any active coupon state.
   const handleClearCart = () => {
     setCartItems([]);
     setAppliedCoupon(null);
@@ -231,7 +261,7 @@ function App() {
     setCouponError('');
   };
 
-  // Favorites & Ratings
+  // Add or remove a dish ID from the favorites list.
   const handleToggleFavorite = (foodId) => {
     setFavorites((prev) =>
       prev.includes(foodId)
@@ -240,25 +270,29 @@ function App() {
     );
   };
 
+  // Save a user's 1-5 star rating for a dish and show brief feedback.
   const handleRateFood = (foodId, rating) => {
     setUserRatings((prev) => ({ ...prev, [foodId]: rating }));
     setToastMessage(`Rated ${rating} star${rating > 1 ? 's' : ''}`);
   };
 
-  // Coupons
+  // Validate and apply the entered coupon code (SAVE10, FREEDEL, or FOOD2).
   const handleApplyCoupon = () => {
+    // Trim extra spaces and convert to uppercase so "save10" matches "SAVE10".
     const normalized = couponCode.trim().toUpperCase();
     if (!normalized) {
       setCouponError('Please enter a coupon code.');
       return;
     }
 
+    // Look up the code in the COUPONS table and show an error if not found.
     const found = COUPONS[normalized];
     if (!found) {
       setCouponError('Invalid coupon. Try SAVE10, FREEDEL, or FOOD2.');
       return;
     }
 
+    // Reject coupons like FOOD2 when the cart subtotal is below their minimum requirement.
     if (found.minSubtotal && subtotal < found.minSubtotal) {
       setCouponError(
         `Coupon ${found.code} requires a minimum subtotal of $${found.minSubtotal.toFixed(2)}.`
@@ -266,17 +300,19 @@ function App() {
       return;
     }
 
+    // Save the matched coupon, clear any error message, and clear the text input.
     setAppliedCoupon(found);
     setCouponError('');
     setCouponCode('');
   };
 
+  // Clear the currently applied coupon and any coupon error message.
   const handleRemoveCoupon = () => {
     setAppliedCoupon(null);
     setCouponError('');
   };
 
-  // Controlled checkout form handlers
+  // Update one controlled checkout field and clear its inline error as soon as the user types.
   const handleCustomerFieldChange = (field, value) => {
     setCustomerInfo((prev) => ({ ...prev, [field]: value }));
     setFormErrors((prev) => {
@@ -287,13 +323,16 @@ function App() {
     });
   };
 
+  // Validate cart contents and required customer fields before allowing order submission.
   const validateCheckout = () => {
     const errors = {};
 
+    // Block checkout when the shopping cart is empty.
     if (cartItems.length === 0) {
       errors.cart = 'Your cart is empty. Add food items before checking out.';
     }
 
+    // Require at least 2 characters for the customer's name.
     const trimmedName = customerInfo.name.trim();
     if (!trimmedName) {
       errors.name = 'Customer name is required.';
@@ -301,6 +340,7 @@ function App() {
       errors.name = 'Please enter at least 2 characters.';
     }
 
+    // Strip spaces, dashes, and parentheses, then verify Cambodian or standard 8-13 digit phone format.
     const cleanPhone = customerInfo.phone.replace(/[\s()-]/g, '');
     const phoneRegex = /^(\+855|0)[1-9]\d{7,8}$|^\+?\d{8,13}$/;
     if (!cleanPhone) {
@@ -310,6 +350,7 @@ function App() {
         'Enter a valid phone number (e.g., 012 345 678 or +855 12 345 678).';
     }
 
+    // Require a delivery address of at least 5 characters.
     const trimmedAddress = customerInfo.address.trim();
     if (!trimmedAddress) {
       errors.address = 'Delivery address is required.';
@@ -320,6 +361,7 @@ function App() {
     return errors;
   };
 
+  // Create a new order snapshot from the cart, reset checkout state, and switch to the Orders tab.
   const handleCheckoutSubmit = () => {
     const errors = validateCheckout();
     if (Object.keys(errors).length > 0) {
@@ -327,6 +369,7 @@ function App() {
       return;
     }
 
+    // Generate a sequential human-readable order number (ORD-1001, ORD-1002, ...).
     const orderNumber = `ORD-${String(1001 + orders.length).padStart(4, '0')}`;
     const newOrder = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -340,6 +383,7 @@ function App() {
         paymentMethod: customerInfo.paymentMethod,
         note: customerInfo.note.trim(),
       },
+      // Clone cart items so future edits never mutate historical order records.
       items: cartItems.map((item) => ({ ...item })),
       totalQuantity,
       subtotal,
@@ -349,6 +393,7 @@ function App() {
       grandTotal,
     };
 
+    // Prepend the new order (newest first), show the confirmation banner, and clear cart/form state.
     setOrders((prev) => [newOrder, ...prev]);
     setSelectedOrderId(newOrder.id);
     setOrderConfirmation(newOrder);
@@ -362,7 +407,7 @@ function App() {
     setActiveTab('orders');
   };
 
-  // Admin Demo status update
+  // Update a specific order's status from Admin Demo mode using an immutable map().
   const handleUpdateOrderStatus = (orderId, nextStatus) => {
     setOrders((prev) =>
       prev.map((order) =>
@@ -372,7 +417,7 @@ function App() {
     setToastMessage(`Order status updated to ${nextStatus}`);
   };
 
-  // Export Order History as CSV
+  // Convert the orders array into a downloadable CSV file in the browser.
   const handleExportCSV = () => {
     if (orders.length === 0) return;
 
@@ -414,6 +459,7 @@ function App() {
       .map((row) => row.map(escapeCsvCell).join(','))
       .join('\n');
 
+    // Create a temporary Blob download link and trigger a browser file download.
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -426,6 +472,7 @@ function App() {
     setToastMessage('Order history exported as CSV');
   };
 
+  // Compute live summary metrics displayed in the Admin Demo dashboard bar.
   const adminStats = {
     pending: orders.filter((o) => o.status === 'Pending').length,
     preparing: orders.filter((o) => o.status === 'Preparing').length,

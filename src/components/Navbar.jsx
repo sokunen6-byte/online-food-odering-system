@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import brandLogo from '../assets/logo.png';
 
+// Top navigation bar showing brand logo, view tabs with live badges, and Light/Dark mode toggle.
 function Navbar({
   activeTab,
   onTabChange,
@@ -18,6 +19,7 @@ function Navbar({
   return (
     <header className="navbar-wrapper">
       <nav className="navbar" aria-label="Primary navigation">
+        {/* Clicking the brand logo returns the user to the Menu tab. */}
         <button
           type="button"
           className="navbar-brand"
@@ -32,6 +34,7 @@ function Navbar({
           </span>
         </button>
 
+        {/* Switch between Menu, Cart, and Orders views without reloading the page. */}
         <div className="navbar-links" role="tablist" aria-label="App sections">
           <button
             type="button"
@@ -73,6 +76,7 @@ function Navbar({
           </button>
         </div>
 
+        {/* Toggle between Light and Dark theme tokens defined in global.css. */}
         <div className="navbar-actions">
           <button
             type="button"

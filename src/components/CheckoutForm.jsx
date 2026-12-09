@@ -1,5 +1,6 @@
 import { Banknote, CheckCircle2, Landmark } from 'lucide-react';
 
+// Controlled checkout form for collecting delivery details and displaying inline validation errors.
 function CheckoutForm({
   customerInfo,
   formErrors,
@@ -8,6 +9,7 @@ function CheckoutForm({
   onChange,
   onSubmit,
 }) {
+  // Prevent default browser form submission and run custom React validation in App.jsx.
   const handleSubmit = (event) => {
     event.preventDefault();
     onSubmit();
@@ -24,6 +26,7 @@ function CheckoutForm({
         </div>
       </div>
 
+      {/* Warn the user and disable submission when the shopping cart is empty. */}
       {isCartEmpty && (
         <div className="alert alert-warning" role="status">
           Add at least one item to your cart before checking out.
@@ -36,6 +39,7 @@ function CheckoutForm({
         </div>
       )}
 
+      {/* Use noValidate so our custom React validation renders consistent inline error messages. */}
       <form className="checkout-form" onSubmit={handleSubmit} noValidate>
         <div className="form-group">
           <label htmlFor="customer-name" className="form-label">
@@ -102,6 +106,7 @@ function CheckoutForm({
           )}
         </div>
 
+        {/* Radio group for selecting Cash on Delivery or Bank Transfer. */}
         <fieldset className="form-group payment-fieldset">
           <legend className="form-label">
             Payment Method <span className="required-mark">*</span>
@@ -166,6 +171,7 @@ function CheckoutForm({
           />
         </div>
 
+        {/* Disable Place Order while the cart is empty to prevent blank orders. */}
         <button
           type="submit"
           className="btn btn-primary btn-block checkout-submit-btn"

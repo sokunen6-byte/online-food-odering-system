@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import CartItem from './CartItem';
 
+// Shopping cart panel showing selected items, discount coupon box, empty state, and live price summary.
 function ShoppingCart({
   cartItems,
   totalQuantity,
@@ -26,6 +27,7 @@ function ShoppingCart({
   onRemoveCoupon,
   onBrowseMenu,
 }) {
+  // Prevent full page reload when pressing Enter or clicking Apply, then delegate validation to App.jsx.
   const handleCouponSubmit = (event) => {
     event.preventDefault();
     onApplyCoupon();
@@ -52,6 +54,7 @@ function ShoppingCart({
         )}
       </div>
 
+      {/* Show an empty-cart prompt with a shortcut back to Menu when no items are selected. */}
       {cartItems.length === 0 ? (
         <div className="empty-state empty-state-compact">
           <div className="empty-state-icon" aria-hidden="true">
@@ -82,6 +85,7 @@ function ShoppingCart({
             ))}
           </div>
 
+          {/* Controlled discount coupon form supporting SAVE10, FREEDEL, and FOOD2. */}
           <div className="coupon-box">
             <form className="coupon-form" onSubmit={handleCouponSubmit}>
               <label htmlFor="coupon-input" className="sr-only">
@@ -101,12 +105,14 @@ function ShoppingCart({
               </button>
             </form>
 
+            {/* Show inline validation error when a coupon is empty, unknown, or below minSubtotal. */}
             {couponError && (
               <p className="field-error" role="alert">
                 {couponError}
               </p>
             )}
 
+            {/* Show green applied banner, or amber paused banner if subtotal drops below minSubtotal. */}
             {appliedCoupon && (
               <div
                 className={`coupon-applied ${
@@ -140,6 +146,7 @@ function ShoppingCart({
             )}
           </div>
 
+          {/* Live totals derived in App.jsx from cartItems and the active coupon. */}
           <div className="price-summary">
             <div className="summary-row">
               <span>Total Quantity</span>

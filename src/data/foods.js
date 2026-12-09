@@ -1,9 +1,13 @@
+// Flat delivery fee applied to every non-empty order unless FREEDEL is active.
 export const DELIVERY_FEE = 1.0;
 
+// Category pills displayed in CategoryFilter (Favorites is added separately).
 export const CATEGORIES = ['All', 'Rice', 'Noodle', 'Fast Food', 'Drink'];
 
+// Allowed order lifecycle statuses used for filtering and Admin Demo updates.
 export const ORDER_STATUSES = ['Pending', 'Preparing', 'Completed', 'Cancelled'];
 
+// Lookup table of valid coupon codes and their discount rules.
 export const COUPONS = {
   SAVE10: {
     code: 'SAVE10',
@@ -26,6 +30,7 @@ export const COUPONS = {
   },
 };
 
+// Sample menu catalog (F001-F005 are the core dishes, plus extra items per category).
 export const initialFoods = [
   {
     id: 'F001',

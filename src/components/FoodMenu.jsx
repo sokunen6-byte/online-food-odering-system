@@ -1,6 +1,7 @@
 import { RotateCcw, UtensilsCrossed } from 'lucide-react';
 import FoodCard from './FoodCard';
 
+// Responsive grid container that renders filtered FoodCard items or an empty-search fallback.
 function FoodMenu({
   foods,
   favorites,
@@ -11,6 +12,7 @@ function FoodMenu({
   onRateFood,
   onResetFilters,
 }) {
+  // Show an empty state with a Reset Filters button when no dishes match.
   if (foods.length === 0) {
     return (
       <div className="empty-state">
@@ -34,6 +36,7 @@ function FoodMenu({
   return (
     <section className="food-menu-grid" aria-label="Food menu list">
       {foods.map((food) => {
+        // Look up whether this dish is already in the cart so FoodCard can show its current quantity.
         const cartEntry = cartItems.find((item) => item.id === food.id);
         return (
           <FoodCard
