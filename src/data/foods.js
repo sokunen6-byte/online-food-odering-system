@@ -106,7 +106,7 @@ export const initialFoods = [
   },
   {
     id: 'F007',
-    name: 'Pad Thai Noodle',
+    name: 'Pad Noodle',
     category: 'Noodle',
     price: 3.75,
     available: true,

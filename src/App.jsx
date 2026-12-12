@@ -417,6 +417,15 @@ function App() {
     setToastMessage(`Order status updated to ${nextStatus}`);
   };
 
+  // Clear all saved orders from state (and localStorage via useEffect) and reset selection.
+  const handleClearOrderHistory = () => {
+    setOrders([]);
+    setSelectedOrderId(null);
+    setOrderStatusFilter('All');
+    setOrderConfirmation(null);
+    setToastMessage('Order history cleared');
+  };
+
   // Convert the orders array into a downloadable CSV file in the browser.
   const handleExportCSV = () => {
     if (orders.length === 0) return;
@@ -657,6 +666,7 @@ function App() {
                 onStatusFilterChange={setOrderStatusFilter}
                 onToggleAdminMode={() => setIsAdminMode((prev) => !prev)}
                 onExportCSV={handleExportCSV}
+                onClearHistory={handleClearOrderHistory}
                 onBrowseMenu={() => setActiveTab('menu')}
               />
 
