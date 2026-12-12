@@ -2,11 +2,12 @@ import {
   Download,
   Package,
   ShieldCheck,
+  Trash2,
   UtensilsCrossed,
 } from 'lucide-react';
 import { ORDER_STATUSES } from '../data/foods';
 
-// Order history sidebar with status filter chips, Admin Demo toggle, and CSV export button.
+// Order history sidebar with status filter chips, Admin Demo toggle, CSV export, and Clear History action.
 function OrderList({
   orders,
   allOrdersCount,
@@ -17,6 +18,7 @@ function OrderList({
   onStatusFilterChange,
   onToggleAdminMode,
   onExportCSV,
+  onClearHistory,
   onBrowseMenu,
 }) {
   return (
@@ -49,6 +51,16 @@ function OrderList({
           >
             <Download size={14} aria-hidden="true" />
             <span>Export CSV</span>
+          </button>
+
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={onClearHistory}
+            disabled={allOrdersCount === 0}
+          >
+            <Trash2 size={14} aria-hidden="true" />
+            <span>Clear History</span>
           </button>
         </div>
       </div>

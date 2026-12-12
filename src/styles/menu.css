@@ -1,69 +1,66 @@
-/* Hero Banner */
+/* Page Header Box */
 .hero-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.75rem 2rem;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, #2b1d16 0%, #5c2614 60%, #9b3714 100%);
-  color: #ffffff;
-  margin-bottom: 1.5rem;
-  box-shadow: var(--shadow-md);
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  margin-bottom: 1.25rem;
 }
 
 .hero-kicker {
   display: inline-block;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  margin-bottom: 0.65rem;
+  color: var(--primary);
+  margin-bottom: 0.35rem;
 }
 
 .hero-banner h1 {
-  margin: 0 0 0.45rem;
-  font-size: clamp(1.45rem, 2.5vw, 2rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 700;
 }
 
 .hero-banner p {
   margin: 0;
   max-width: 58ch;
-  color: rgba(255, 255, 255, 0.86);
-  font-size: 0.94rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
 }
 
 .hero-banner code {
-  background: rgba(255, 255, 255, 0.18);
-  padding: 0.1rem 0.4rem;
-  border-radius: 5px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 0.08rem 0.35rem;
+  border-radius: 4px;
   font-weight: 700;
 }
 
 .hero-quick-cart {
-  min-width: 220px;
-  padding: 1.1rem 1.25rem;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
+  min-width: 210px;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .hero-quick-cart span {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-muted);
 }
 
 .hero-quick-cart strong {
-  font-size: 1.05rem;
-  margin-bottom: 0.25rem;
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
 }
 
 /* Search & Category Controls */
@@ -130,15 +127,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.48rem 1rem;
-  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface);
-  color: var(--text-muted);
+  color: var(--text);
   font-weight: 600;
-  font-size: 0.88rem;
-  transition: background-color 0.18s ease, color 0.18s ease,
-    border-color 0.18s ease;
+  font-size: 0.86rem;
 }
 
 .category-pill:hover {
@@ -172,17 +167,14 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .food-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
 }
 
 .food-card-unavailable {
-  opacity: 0.82;
+  opacity: 0.78;
 }
 
 .food-card-media {
@@ -196,11 +188,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.food-card:hover .food-card-img {
-  transform: scale(1.04);
 }
 
 .food-card-unavailable .food-card-img {
@@ -209,29 +196,26 @@
 
 .food-availability-badge {
   position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
+  top: 0.6rem;
+  left: 0.6rem;
 }
 
 .favorite-btn {
   position: absolute;
-  top: 0.7rem;
-  right: 0.7rem;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.92);
-  color: #57534e;
-  font-size: 1.1rem;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: #4b5563;
   display: grid;
   place-items: center;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, color 0.15s ease;
 }
 
 .favorite-btn:hover {
-  transform: scale(1.08);
+  border-color: #e11d48;
 }
 
 .favorite-btn.is-favorite {
@@ -306,7 +290,7 @@
 }
 
 .star-btn:hover {
-  transform: scale(1.2);
+  color: #f59e0b;
 }
 
 .rating-value {
